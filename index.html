@@ -16,7 +16,23 @@
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
-  <!-- Architectural Blueprint & Aurora Backdrop -->
+  <!-- Cinematic Boot Loader (<=0.9s) -->
+  <div class="boot-screen" id="boot-screen" aria-hidden="true">
+    <div class="boot-inner">
+      <div class="boot-badge">CP</div>
+      <div class="boot-text">
+        <span class="boot-cmd">$ init portfolio --mode=orbital</span>
+        <span class="boot-status" id="boot-status">Mounting AWS &amp; DevOps nodes…</span>
+      </div>
+      <div class="boot-bar"><div class="boot-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Top Scroll Telemetry Progress Rail -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Subtle Film Grain & Atmospheric Backdrop -->
+  <div class="grain-overlay" aria-hidden="true"></div>
   <div class="backdrop" aria-hidden="true">
     <div class="blueprint-grid"></div>
     <div class="aurora aurora-1"></div>
@@ -24,6 +40,22 @@
     <div class="aurora aurora-3"></div>
   </div>
   <canvas id="cloud-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Magnetic Cursor (desktop pointer only) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Right-Edge Waypoint Rail -->
+  <aside class="waypoint-rail" aria-label="Section waypoints">
+    <a href="#home" class="wp active" data-label="00 Home" aria-label="Home"></a>
+    <a href="#about" class="wp" data-label="01 Profile" aria-label="Profile"></a>
+    <a href="#experience" class="wp" data-label="02 Journey" aria-label="Experience"></a>
+    <a href="#pipeline" class="wp" data-label="03 Pipeline" aria-label="Delivery Pipeline"></a>
+    <a href="#projects" class="wp" data-label="04 Builds" aria-label="Projects"></a>
+    <a href="#skills" class="wp" data-label="05 Stack" aria-label="Skills"></a>
+    <a href="#credentials" class="wp" data-label="06 Certs" aria-label="Credentials"></a>
+    <a href="#contact" class="wp" data-label="07 Contact" aria-label="Contact"></a>
+  </aside>
 
   <!-- Floating Navigation -->
   <header class="site-header">
@@ -35,6 +67,7 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#pipeline">Pipeline</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#credentials">Credentials</a></li>
@@ -60,9 +93,9 @@
               <span class="pulse-dot"></span>
               <span>Available Immediately · Jan 2027 · Open across India &amp; Remote</span>
             </div>
-            <h1 class="hero-title">
-              Charugundla<br />
-              <span class="grad">Paavansai</span>
+            <h1 class="hero-title hero-mask">
+              <span class="mask-line"><span class="mask-inner">Charugundla</span></span>
+              <span class="mask-line"><span class="mask-inner grad shimmer-text">Paavansai</span></span>
             </h1>
             <div class="hero-role">
               <span class="prompt">$</span><span id="typed-role">AWS &amp; DevOps Engineer</span><span class="caret"></span>
@@ -91,8 +124,31 @@
             </div>
           </div>
 
-          <!-- Interactive Cloud Console -->
-          <aside class="terminal-card" aria-label="Interactive Cloud Console">
+          <!-- Interactive Cloud Console with Orbital Radar Backdrop -->
+          <div class="hero-console-wrap">
+            <svg class="orbital-radar" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g class="orbit-ring orbit-slow">
+                <circle cx="260" cy="260" r="245" stroke="rgba(56,189,248,0.22)" stroke-width="1" stroke-dasharray="6 10"/>
+                <circle cx="260" cy="15" r="5" fill="#38bdf8"/>
+                <circle cx="505" cy="260" r="4" fill="#10b981"/>
+              </g>
+              <g class="orbit-ring orbit-rev">
+                <circle cx="260" cy="260" r="196" stroke="rgba(16,185,129,0.22)" stroke-width="1.2" stroke-dasharray="26 14"/>
+                <circle cx="64" cy="260" r="4.5" fill="#f59e0b"/>
+              </g>
+              <g class="orbit-ring orbit-med">
+                <circle cx="260" cy="260" r="144" stroke="rgba(245,158,11,0.18)" stroke-width="1" stroke-dasharray="4 8"/>
+              </g>
+              <circle cx="260" cy="260" r="88" stroke="rgba(56,189,248,0.1)" stroke-width="1"/>
+              <path d="M260 15 A245 245 0 0 1 433 87" stroke="url(#radarSweep)" stroke-width="2.5" stroke-linecap="round" class="orbit-ring orbit-fast"/>
+              <defs>
+                <linearGradient id="radarSweep" x1="260" y1="15" x2="433" y2="87" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.9"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <aside class="terminal-card tilt-card" aria-label="Interactive Cloud Console">
             <div class="terminal-top">
               <div class="win-dots"><span></span><span></span><span></span></div>
               <span class="term-title">paavansai@aws-cloud:~</span>
@@ -113,24 +169,25 @@
               <input class="term-input" id="term-input" type="text" autocomplete="off" placeholder="type 'help' and press Enter..." aria-label="Terminal command input" />
             </div>
           </aside>
+          </div>
         </div>
 
         <!-- Factual Telemetry Metrics -->
         <div class="metrics-strip reveal">
-          <div class="metric-card">
-            <div class="metric-val">1+ yr</div>
+          <div class="metric-card tilt-card">
+            <div class="metric-val" data-count="1" data-suffix="+ yr">1+ yr</div>
             <div class="metric-lbl">Hands-on AWS &amp; DevOps Experience</div>
           </div>
-          <div class="metric-card">
-            <div class="metric-val">4</div>
+          <div class="metric-card tilt-card">
+            <div class="metric-val" data-count="4">4</div>
             <div class="metric-lbl">Cloud, CI/CD &amp; Automation Projects</div>
           </div>
-          <div class="metric-card">
-            <div class="metric-val">3</div>
+          <div class="metric-card tilt-card">
+            <div class="metric-val" data-count="3">3</div>
             <div class="metric-lbl">Verified Technical Certificates</div>
           </div>
-          <div class="metric-card">
-            <div class="metric-val">8.0 / 10</div>
+          <div class="metric-card tilt-card">
+            <div class="metric-val" data-count="8.0" data-decimals="1" data-suffix=" / 10">8.0 / 10</div>
             <div class="metric-lbl">B.Tech CSE CGPA (2025)</div>
           </div>
         </div>
@@ -180,7 +237,7 @@
     <section id="about">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow">01 · Profile</div>
+          <div class="eyebrow scramble">01 · Profile</div>
           <h2 class="section-title">Building reliable cloud systems from blueprint to deployment</h2>
           <p class="section-sub">Combining hands-on AWS administration, container automation, and the clarity that comes from mentoring engineers every day.</p>
         </div>
@@ -247,13 +304,16 @@
     <section id="experience">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow">02 · Journey</div>
+          <div class="eyebrow scramble">02 · Journey</div>
           <h2 class="section-title">Experience</h2>
           <p class="section-sub">Real infrastructure provisioning, CI/CD delivery, and hands-on DevOps instruction.</p>
         </div>
 
-        <div class="exp-timeline">
-          <article class="card exp-item reveal">
+        <div class="exp-timeline" id="exp-timeline">
+          <div class="exp-spine-track" aria-hidden="true">
+            <div class="exp-spine-fill" id="exp-spine-fill"></div>
+          </div>
+          <article class="card exp-item tilt-card reveal">
             <span class="exp-dot" aria-hidden="true"></span>
             <div class="exp-top">
               <div>
@@ -276,7 +336,7 @@
             </div>
           </article>
 
-          <article class="card exp-item reveal">
+          <article class="card exp-item tilt-card reveal">
             <span class="exp-dot" aria-hidden="true"></span>
             <div class="exp-top">
               <div>
@@ -303,11 +363,62 @@
       </div>
     </section>
 
+    <!-- LIVE DELIVERY PIPELINE VISUALIZER -->
+    <section id="pipeline" class="pipeline-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow scramble">03 · Delivery Flow</div>
+          <h2 class="section-title">How I Ship Cloud Systems</h2>
+          <p class="section-sub">Interactive CI/CD &amp; observability loop — watch packets traverse or click any stage to inspect tools.</p>
+        </div>
+
+        <div class="pipeline-board reveal">
+          <div class="pipeline-rail" aria-hidden="true">
+            <div class="pipeline-packet" id="pipeline-packet"></div>
+          </div>
+          <div class="pipeline-stages" role="tablist" aria-label="CI/CD Stages">
+            <button class="stage-node active" type="button" data-stage="0">
+              <span class="stage-idx">01</span>
+              <strong>Source</strong>
+              <span class="stage-mini">Git &amp; GitHub</span>
+            </button>
+            <button class="stage-node" type="button" data-stage="1">
+              <span class="stage-idx">02</span>
+              <strong>Build &amp; CI</strong>
+              <span class="stage-mini">Jenkins · CodeBuild</span>
+            </button>
+            <button class="stage-node" type="button" data-stage="2">
+              <span class="stage-idx">03</span>
+              <strong>Container</strong>
+              <span class="stage-mini">Docker · ECR</span>
+            </button>
+            <button class="stage-node" type="button" data-stage="3">
+              <span class="stage-idx">04</span>
+              <strong>Provision &amp; Deploy</strong>
+              <span class="stage-mini">Terraform · CodeDeploy</span>
+            </button>
+            <button class="stage-node" type="button" data-stage="4">
+              <span class="stage-idx">05</span>
+              <strong>Observe &amp; Secure</strong>
+              <span class="stage-mini">CloudWatch · IAM</span>
+            </button>
+          </div>
+          <div class="stage-detail" id="stage-detail">
+            <div class="stage-detail-head">
+              <span class="chip chip-core" id="sd-tag">STAGE 01 · SOURCE CONTROL</span>
+              <span class="stage-detail-tools" id="sd-tools">Git · GitHub · Branching</span>
+            </div>
+            <p id="sd-desc">Version-controlled repositories, clean commit hygiene, and pipeline triggers wired directly into build specs (<code>buildspec.yml</code> &amp; <code>appspec.yml</code>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- PROJECTS -->
     <section id="projects">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow">03 · Architecture &amp; Builds</div>
+          <div class="eyebrow scramble">04 · Architecture &amp; Builds</div>
           <h2 class="section-title">Featured Projects</h2>
           <p class="section-sub">Click any project card to inspect its engineering case study and architecture flow.</p>
         </div>
@@ -321,7 +432,7 @@
 
         <div class="projects-grid">
           <!-- Project 1 -->
-          <article class="card project-card reveal" data-category="devops ai" data-project="dockerfile">
+          <article class="card project-card tilt-card reveal" data-category="devops ai" data-project="dockerfile">
             <div class="proj-visual">
               <svg viewBox="0 0 420 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <rect x="8" y="24" width="90" height="44" rx="10" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
@@ -349,7 +460,7 @@
           </article>
 
           <!-- Project 2 -->
-          <article class="card project-card reveal" data-category="serverless" data-project="serverless">
+          <article class="card project-card tilt-card reveal" data-category="serverless" data-project="serverless">
             <div class="proj-visual">
               <svg viewBox="0 0 420 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <rect x="6" y="25" width="76" height="42" rx="9" fill="rgba(245,158,11,0.14)" stroke="#f59e0b"/>
@@ -381,7 +492,7 @@
           </article>
 
           <!-- Project 3 -->
-          <article class="card project-card reveal" data-category="devops" data-project="cicd">
+          <article class="card project-card tilt-card reveal" data-category="devops" data-project="cicd">
             <div class="proj-visual">
               <svg viewBox="0 0 420 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <rect x="8" y="25" width="84" height="42" rx="9" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
@@ -413,7 +524,7 @@
           </article>
 
           <!-- Project 4 -->
-          <article class="card project-card reveal" data-category="ai serverless" data-project="pizzabot">
+          <article class="card project-card tilt-card reveal" data-category="ai serverless" data-project="pizzabot">
             <div class="proj-visual">
               <svg viewBox="0 0 420 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <rect x="8" y="25" width="90" height="42" rx="9" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
@@ -447,7 +558,7 @@
     <section id="skills">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow">04 · Technical Stack</div>
+          <div class="eyebrow scramble">05 · Technical Stack</div>
           <h2 class="section-title">Skills &amp; Proficiency</h2>
           <p class="section-sub">Transparent distinction between daily hands-on production skills and foundational exposure.</p>
         </div>
@@ -502,7 +613,7 @@
     <section id="credentials">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow">05 · Credentials</div>
+          <div class="eyebrow scramble">06 · Credentials</div>
           <h2 class="section-title">Certifications &amp; Education</h2>
           <p class="section-sub">Verified course certificates and academic foundation.</p>
         </div>
@@ -561,7 +672,7 @@
     <section id="contact">
       <div class="container">
         <div class="section-head reveal">
-          <div class="eyebrow">06 · Connect</div>
+          <div class="eyebrow scramble">07 · Connect</div>
           <h2 class="section-title">Let's build something reliable</h2>
           <p class="section-sub">Open to AWS, DevOps, Cloud Support, SRE, and Infrastructure roles across India or Remote.</p>
         </div>

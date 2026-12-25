@@ -35,8 +35,9 @@
     a.addEventListener("click", () => navLinks.classList.remove("open"))
   );
 
-  const navAnchors = [...document.querySelectorAll(".nav-links a[href^='#']")];
-  const sections = navAnchors.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const navAnchors = [...document.querySelectorAll(".nav-links a[href^='#'], .waypoint-rail a[href^='#']")];
+  const uniqueTargets = [...new Set(navAnchors.map((a) => a.getAttribute("href")))];
+  const sections = uniqueTargets.map((h) => document.querySelector(h)).filter(Boolean);
   const spy = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -131,6 +132,23 @@
       const labelColor = isLight ? "rgba(15, 23, 42, 0.36)" : "rgba(148, 163, 184, 0.34)";
       ctx.clearRect(0, 0, w, h);
 
+      // Click ripple waves
+      for (let r = ripples.length - 1; r >= 0; r--) {
+        const rp = ripples[r];
+        rp.rad += 3.2;
+        rp.alpha -= 0.016;
+        if (rp.alpha <= 0) {
+          ripples.splice(r, 1);
+          continue;
+        }
+        ctx.strokeStyle = `rgba(56, 189, 248, ${rp.alpha.toFixed(3)})`;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.rad, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      const activeEdges = [];
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         a.x += a.vx;
@@ -151,6 +169,7 @@
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
             ctx.stroke();
+            activeEdges.push([a, b]);
           }
         }
 
@@ -175,8 +194,40 @@
           ctx.fillText(a.label, a.x + 7, a.y + 3);
         }
       }
+
+      // Traveling photon data packets along active edges
+      if (activeEdges.length > 0 && Math.random() < 0.08 && packets.length < 16) {
+        const edge = activeEdges[Math.floor(Math.random() * activeEdges.length)];
+        packets.push({
+          a: edge[0],
+          b: edge[1],
+          t: 0,
+          speed: 0.012 + Math.random() * 0.012,
+          color: Math.random() < 0.5 ? "#10b981" : (Math.random() < 0.7 ? "#38bdf8" : "#f59e0b"),
+        });
+      }
+      for (let k = packets.length - 1; k >= 0; k--) {
+        const pk = packets[k];
+        pk.t += pk.speed;
+        if (pk.t >= 1) {
+          packets.splice(k, 1);
+          continue;
+        }
+        const px = pk.a.x + (pk.b.x - pk.a.x) * pk.t;
+        const py = pk.a.y + (pk.b.y - pk.a.y) * pk.t;
+        ctx.fillStyle = pk.color;
+        ctx.beginPath();
+        ctx.arc(px, py, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
       requestAnimationFrame(tick);
     };
+    const packets = [];
+    const ripples = [];
+    window.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("a, button, input, textarea, .card")) return;
+      ripples.push({ x: e.clientX, y: e.clientY, rad: 6, alpha: 0.6 });
+    });
     tick();
   }
 
@@ -415,4 +466,256 @@
     window.location.href = mailto;
     showToast("Opening your email app with message pre-filled...");
   });
+
+  /* -------------------------------------------------------------
+   * 10. Boot Preloader Sequence (<= 0.85s)
+   * ----------------------------------------------------------- */
+  const boot = document.getElementById("boot-screen");
+  const bootStatus = document.getElementById("boot-status");
+  if (boot && !prefersReduced) {
+    setTimeout(() => { if (bootStatus) bootStatus.textContent = "Handshake complete · [OK]"; }, 420);
+    setTimeout(() => boot.classList.add("done"), 820);
+  } else if (boot) {
+    boot.classList.add("done");
+  }
+
+  /* -------------------------------------------------------------
+   * 11. Scroll Progress Rail + Scroll-Drawn Experience Spine
+   * ----------------------------------------------------------- */
+  const scrollBar = document.getElementById("scroll-progress");
+  const expTimeline = document.getElementById("exp-timeline");
+  const expFill = document.getElementById("exp-spine-fill");
+  const expItems = [...document.querySelectorAll(".exp-item")];
+
+  const onScrollFX = () => {
+    const scrollTop = window.scrollY;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (scrollBar) {
+      scrollBar.style.transform = `scaleX(${Math.min(1, scrollTop / maxScroll).toFixed(4)})`;
+    }
+    if (expTimeline && expFill) {
+      const r = expTimeline.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const pct = Math.max(0, Math.min(1, (vh * 0.72 - r.top) / Math.max(1, r.height)));
+      expFill.style.transform = `scaleY(${pct.toFixed(4)})`;
+      expItems.forEach((item, idx) => {
+        const threshold = (idx + 0.15) / Math.max(1, expItems.length);
+        item.classList.toggle("lit", pct >= threshold);
+      });
+    }
+  };
+  window.addEventListener("scroll", onScrollFX, { passive: true });
+  onScrollFX();
+
+  /* -------------------------------------------------------------
+   * 12. Custom Magnetic Cursor + Button Pull (Desktop Fine Pointer)
+   * ----------------------------------------------------------- */
+  const isFine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const cDot = document.getElementById("cursor-dot");
+  const cRing = document.getElementById("cursor-ring");
+  if (isFine && !prefersReduced && cDot && cRing) {
+    let tx = -100, ty = -100, rx = -100, ry = -100;
+    window.addEventListener("pointermove", (e) => {
+      tx = e.clientX; ty = e.clientY;
+      cDot.style.opacity = "1";
+      cRing.style.opacity = "1";
+      cDot.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+    });
+    document.addEventListener("pointerleave", () => {
+      cDot.style.opacity = "0";
+      cRing.style.opacity = "0";
+    });
+    const loopCursor = () => {
+      rx += (tx - rx) * 0.16;
+      ry += (ty - ry) * 0.16;
+      cRing.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0)`;
+      requestAnimationFrame(loopCursor);
+    };
+    loopCursor();
+
+    document.querySelectorAll("a, button, .project-card, .stage-node").forEach((el) => {
+      el.addEventListener("pointerenter", () => cRing.classList.add("active"));
+      el.addEventListener("pointerleave", () => cRing.classList.remove("active"));
+    });
+
+    document.querySelectorAll(".btn-primary").forEach((btn) => {
+      btn.addEventListener("pointermove", (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - (r.left + r.width / 2)) * 0.16;
+        const dy = (e.clientY - (r.top + r.height / 2)) * 0.16;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      btn.addEventListener("pointerleave", () => {
+        btn.style.transform = "";
+      });
+    });
+  }
+
+  /* -------------------------------------------------------------
+   * 13. 3D Perspective Card Tilt
+   * ----------------------------------------------------------- */
+  if (isFine && !prefersReduced) {
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        const rx = (-y * 5.2).toFixed(2);
+        const ry = (x * 5.2).toFixed(2);
+        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
+
+  /* -------------------------------------------------------------
+   * 14. Scramble-Decode Eyebrow Labels + Staggered Grid Reveals
+   * ----------------------------------------------------------- */
+  if (!prefersReduced) {
+    const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#/$";
+    const scrambleEl = (el) => {
+      const target = el.dataset.orig || el.textContent;
+      el.dataset.orig = target;
+      let frame = 0;
+      const total = 14;
+      const id = setInterval(() => {
+        frame++;
+        el.textContent = target
+          .split("")
+          .map((ch, idx) => {
+            if (ch === " " || ch === "·") return ch;
+            if (idx < (frame / total) * target.length) return ch;
+            return glyphs[Math.floor(Math.random() * glyphs.length)];
+          })
+          .join("");
+        if (frame >= total) {
+          el.textContent = target;
+          clearInterval(id);
+        }
+      }, 28);
+    };
+    const scObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            scrambleEl(e.target);
+            scObs.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.4 }
+    );
+    document.querySelectorAll(".eyebrow.scramble").forEach((el) => scObs.observe(el));
+
+    // Stagger reveal delays inside multi-card grids
+    document.querySelectorAll(".projects-grid, .skills-grid, .certs-grid, .edu-grid, .metrics-strip").forEach((grid) => {
+      [...grid.children].forEach((child, i) => {
+        child.style.transitionDelay = `${Math.min(i * 75, 300)}ms`;
+      });
+    });
+  }
+
+  /* -------------------------------------------------------------
+   * 15. Animated Counting Telemetry Metrics
+   * ----------------------------------------------------------- */
+  const metricEls = document.querySelectorAll(".metric-val[data-count]");
+  const animateCount = (el) => {
+    const target = parseFloat(el.dataset.count);
+    const decimals = parseInt(el.dataset.decimals || "0", 10);
+    const suffix = el.dataset.suffix || "";
+    const duration = 1150;
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+      else el.textContent = target.toFixed(decimals) + suffix;
+    };
+    requestAnimationFrame(tick);
+  };
+  if (metricEls.length && !prefersReduced) {
+    const mo = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            animateCount(e.target);
+            mo.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.5 }
+    );
+    metricEls.forEach((el) => mo.observe(el));
+  }
+
+  /* -------------------------------------------------------------
+   * 16. Interactive Live Delivery Pipeline Visualizer
+   * ----------------------------------------------------------- */
+  const STAGES = [
+    {
+      tag: "STAGE 01 · SOURCE CONTROL",
+      tools: "Git · GitHub · Branching",
+      desc: "Version-controlled repositories, clean commit hygiene, and pipeline triggers wired directly into build specs (<code>buildspec.yml</code> &amp; <code>appspec.yml</code>).",
+    },
+    {
+      tag: "STAGE 02 · BUILD & CI",
+      tools: "Jenkins · AWS CodeBuild · CodePipeline",
+      desc: "Automated build pipelines compiling, linting, and verifying artifacts on every change before packaging.",
+    },
+    {
+      tag: "STAGE 03 · CONTAINERIZATION",
+      tools: "Docker · Amazon ECR · Ollama Dockerfile Gen",
+      desc: "Reproducible container images with versioned tags pushed and promoted consistently across dev and staging environments.",
+    },
+    {
+      tag: "STAGE 04 · PROVISION & DEPLOY",
+      tools: "Terraform · AWS CodeDeploy · EC2 · VPC · Lambda",
+      desc: "Infrastructure provisioning, security groups, automated deployments, and serverless API/S3 rollouts with zero-server overhead.",
+    },
+    {
+      tag: "STAGE 05 · OBSERVE & SECURE",
+      tools: "CloudWatch · IAM Least Privilege · Linux",
+      desc: "Dashboards, actionable alarms, scoped IAM roles/bucket policies, and Linux troubleshooting keeping workloads resilient.",
+    },
+  ];
+  const stageBtns = [...document.querySelectorAll(".stage-node")];
+  const packetEl = document.getElementById("pipeline-packet");
+  const sdTag = document.getElementById("sd-tag");
+  const sdTools = document.getElementById("sd-tools");
+  const sdDesc = document.getElementById("sd-desc");
+  const railEl = document.querySelector(".pipeline-rail");
+
+  if (stageBtns.length) {
+    let curStage = 0;
+    let userPaused = false;
+    const setStage = (idx) => {
+      curStage = idx;
+      stageBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+      const d = STAGES[idx];
+      if (sdTag) sdTag.textContent = d.tag;
+      if (sdTools) sdTools.textContent = d.tools;
+      if (sdDesc) sdDesc.innerHTML = d.desc;
+      if (packetEl && railEl) {
+        const travel = Math.max(0, railEl.clientWidth - packetEl.clientWidth);
+        const x = (idx / (STAGES.length - 1)) * travel;
+        packetEl.style.transform = `translateX(${x.toFixed(1)}px)`;
+      }
+    };
+    stageBtns.forEach((btn, i) => {
+      btn.addEventListener("click", () => {
+        userPaused = true;
+        setStage(i);
+      });
+    });
+    window.addEventListener("resize", () => setStage(curStage));
+    setStage(0);
+    if (!prefersReduced) {
+      setInterval(() => {
+        if (!userPaused) setStage((curStage + 1) % STAGES.length);
+      }, 2800);
+    }
+  }
 })();
