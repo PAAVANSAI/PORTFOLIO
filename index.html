@@ -1,351 +1,655 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Welcome to My Portfolio</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: #0a192f;
-      color: #fff;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    /* Particle Background */
-    #particles-js {
-      position: fixed;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      z-index: 1;
-    }
-
-    /* Navbar Styling */
-    .navbar {
-      background-color: rgba(10, 25, 47, 0.95);
-      padding: 15px 0;
-      text-align: center;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-      position: fixed;
-      width: 100%;
-      top: 0;
-      z-index: 1000;
-      backdrop-filter: blur(10px);
-    }
-
-    .navbar a {
-      color: #64ffda;
-      padding: 14px 20px;
-      text-decoration: none;
-      font-size: 18px;
-      display: inline-block;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .navbar a::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(100, 255, 218, 0.2), transparent);
-      transition: 0.5s;
-    }
-
-    .navbar a:hover::before {
-      left: 100%;
-    }
-
-    .navbar a.active {
-      color: #64ffda;
-      text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
-    }
-
-    /* Hero Section */
-    .hero {
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-      z-index: 2;
-      padding: 0 20px;
-    }
-
-    .hero-content {
-      max-width: 800px;
-      opacity: 0;
-      transform: translateY(30px);
-      animation: fadeInUp 1s forwards;
-    }
-
-    .hero h1 {
-      font-size: 4em;
-      color: #64ffda;
-      margin-bottom: 20px;
-      position: relative;
-      display: flex;
-      flex-wrap: nowrap;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      opacity: 0.3;
-      transition: all 0.5s ease;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      white-space: nowrap;
-      width: 100%;
-    }
-
-    .hero h1 span.space {
-      opacity: 1;
-      transform: none;
-      animation: none;
-      margin: 0 2px;
-    }
-
-    .hero h1 span {
-      display: inline-block;
-      opacity: 0;
-      transform: rotateY(90deg);
-      animation: revealLetter 0.5s forwards;
-      margin: 0 2px;
-    }
-
-    @keyframes revealLetter {
-      to {
-        opacity: 1;
-        transform: rotateY(0deg);
-      }
-    }
-
-    .hero h1 span:nth-child(1) { animation-delay: 0.1s; }
-    .hero h1 span:nth-child(2) { animation-delay: 0.2s; }
-    .hero h1 span:nth-child(3) { animation-delay: 0.3s; }
-    .hero h1 span:nth-child(4) { animation-delay: 0.4s; }
-    .hero h1 span:nth-child(5) { animation-delay: 0.5s; }
-    .hero h1 span:nth-child(6) { animation-delay: 0.6s; }
-    .hero h1 span:nth-child(7) { animation-delay: 0.7s; }
-    .hero h1 span:nth-child(8) { animation-delay: 0.8s; }
-    .hero h1 span:nth-child(9) { animation-delay: 0.9s; }
-    .hero h1 span:nth-child(10) { animation-delay: 1.0s; }
-    .hero h1 span:nth-child(11) { animation-delay: 1.1s; }
-    .hero h1 span:nth-child(12) { animation-delay: 1.2s; }
-    .hero h1 span:nth-child(13) { animation-delay: 1.3s; }
-    .hero h1 span:nth-child(14) { animation-delay: 1.4s; }
-    .hero h1 span:nth-child(15) { animation-delay: 1.5s; }
-    .hero h1 span:nth-child(16) { animation-delay: 1.6s; }
-    .hero h1 span:nth-child(17) { animation-delay: 1.7s; }
-    .hero h1 span:nth-child(18) { animation-delay: 1.8s; }
-    .hero h1 span:nth-child(19) { animation-delay: 1.9s; }
-    .hero h1 span:nth-child(20) { animation-delay: 2.0s; }
-    .hero h1 span:nth-child(21) { animation-delay: 2.1s; }
-
-    .hero h1:hover {
-      opacity: 1;
-      transform: scale(1.05);
-      text-shadow: 0 0 20px rgba(100, 255, 218, 0.6);
-    }
-
-    .hero h1::before {
-      content: '';
-      position: absolute;
-      width: 100%;
-      height: 2px;
-      bottom: -5px;
-      left: 0;
-      background: linear-gradient(90deg, transparent, #64ffda, transparent);
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 0.5s ease;
-    }
-
-    .hero h1:hover::before {
-      transform: scaleX(1);
-    }
-
-    .hero h1::after {
-      content: '';
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      background: linear-gradient(90deg, transparent, rgba(100, 255, 218, 0.2), transparent);
-      transform: translateX(-100%);
-      transition: transform 0.5s ease;
-    }
-
-    .hero h1:hover::after {
-      transform: translateX(100%);
-    }
-
-    .hero p {
-      font-size: 1.5em;
-      color: #8892b0;
-      margin-bottom: 30px;
-    }
-
-    .cta-button {
-      display: inline-block;
-      padding: 15px 30px;
-      background: transparent;
-      border: 2px solid #64ffda;
-      color: #64ffda;
-      text-decoration: none;
-      font-size: 1.2em;
-      border-radius: 5px;
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-button:hover {
-      background: rgba(100, 255, 218, 0.1);
-      transform: translateY(-3px);
-      box-shadow: 0 5px 15px rgba(100, 255, 218, 0.2);
-    }
-
-    .cta-button::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(100, 255, 218, 0.2), transparent);
-      transition: 0.5s;
-    }
-
-    .cta-button:hover::before {
-      left: 100%;
-    }
-
-    /* Animations */
-    @keyframes fadeInUp {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    /* Responsive Design */
-    @media (max-width: 768px) {
-      .hero h1 {
-        font-size: 2.5em;
-      }
-      
-      .hero p {
-        font-size: 1.2em;
-      }
-      
-      .navbar {
-        padding: 10px 0;
-      }
-      
-      .navbar a {
-        padding: 10px 15px;
-        font-size: 16px;
-      }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Charugundla Paavansai — AWS &amp; DevOps Engineer</title>
+  <meta name="description" content="Portfolio of Charugundla Paavansai — AWS &amp; DevOps Engineer, Cloud Administrator Intern, and AWS/DevOps Trainer specializing in EC2, VPC, IAM, S3, Lambda, Docker, Jenkins, Terraform, and CloudWatch." />
+  <meta property="og:title" content="Charugundla Paavansai — AWS &amp; DevOps Engineer" />
+  <meta property="og:description" content="Hands-on AWS infrastructure, CI/CD automation, Docker containerization, serverless engineering, and technical training." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://paavansai.github.io/PORTFOLIO/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2303111c'%3ECP%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
-  <!-- Particle Background -->
-  <div id="particles-js"></div>
+  <!-- Architectural Blueprint & Aurora Backdrop -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="blueprint-grid"></div>
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+  </div>
+  <canvas id="cloud-canvas" aria-hidden="true"></canvas>
 
-  <!-- Navigation Bar -->
-  <div class="navbar">
-    <a class="active" href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="Education.html">Education</a>
-    <a href="Skills.html">Skills</a>
-    <a href="Contact me.html">Contact Me</a>
+  <!-- Floating Navigation -->
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a href="#home" class="brand">
+        <span class="brand-mark">CP</span>
+        <span>Paavansai</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme"></button>
+        <a href="Charugundla_Paavansai_Resume.pdf" download class="btn btn-primary btn-sm">Resume PDF</a>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Toggle menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="status-pill">
+              <span class="pulse-dot"></span>
+              <span>Available Immediately · Jan 2027 · Open across India &amp; Remote</span>
+            </div>
+            <h1 class="hero-title">
+              Charugundla<br />
+              <span class="grad">Paavansai</span>
+            </h1>
+            <div class="hero-role">
+              <span class="prompt">$</span><span id="typed-role">AWS &amp; DevOps Engineer</span><span class="caret"></span>
+            </div>
+            <p class="hero-lead">
+              Entry-level <strong>AWS &amp; DevOps Engineer</strong> with 1 year of hands-on experience designing cloud infrastructure, CI/CD pipelines, containerized workloads, and serverless automation — focused on reliability, observability, and IAM least-privilege security.
+            </p>
+            <div class="hero-cta">
+              <a href="#projects" class="btn btn-primary">Explore Projects</a>
+              <a href="Charugundla_Paavansai_Resume.pdf" download class="btn btn-ghost">Download Resume</a>
+              <a href="#contact" class="btn btn-ghost">Let's Connect</a>
+            </div>
+            <div class="hero-socials">
+              <a class="social-pill" href="https://www.linkedin.com/in/paavan-sai/" target="_blank" rel="noopener">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 8.98h4V21H3V8.98zm7 0h3.8v1.64h.05c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.58c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94V21h-4V8.98z"/></svg>
+                LinkedIn
+              </a>
+              <a class="social-pill" href="https://github.com/PAAVANSAI" target="_blank" rel="noopener">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.2-3.1-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.75.81 1.2 1.84 1.2 3.1 0 4.43-2.69 5.4-5.25 5.69.41.35.78 1.05.78 2.12v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+                GitHub
+              </a>
+              <a class="social-pill" href="mailto:paavansai3002@gmail.com">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                paavansai3002@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Cloud Console -->
+          <aside class="terminal-card" aria-label="Interactive Cloud Console">
+            <div class="terminal-top">
+              <div class="win-dots"><span></span><span></span><span></span></div>
+              <span class="term-title">paavansai@aws-cloud:~</span>
+              <span class="term-title">bash</span>
+            </div>
+            <div class="term-tabs">
+              <button class="term-chip" type="button" data-cmd="whoami">whoami</button>
+              <button class="term-chip" type="button" data-cmd="skills">skills</button>
+              <button class="term-chip" type="button" data-cmd="experience">experience</button>
+              <button class="term-chip" type="button" data-cmd="projects">projects</button>
+              <button class="term-chip" type="button" data-cmd="certs">certs</button>
+              <button class="term-chip" type="button" data-cmd="contact">contact</button>
+              <button class="term-chip" type="button" data-cmd="resume">resume</button>
+            </div>
+            <div class="term-body" id="term-output"></div>
+            <div class="term-input-row">
+              <span class="term-prompt">paavansai@aws-cloud:~$</span>
+              <input class="term-input" id="term-input" type="text" autocomplete="off" placeholder="type 'help' and press Enter..." aria-label="Terminal command input" />
+            </div>
+          </aside>
+        </div>
+
+        <!-- Factual Telemetry Metrics -->
+        <div class="metrics-strip reveal">
+          <div class="metric-card">
+            <div class="metric-val">1+ yr</div>
+            <div class="metric-lbl">Hands-on AWS &amp; DevOps Experience</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">4</div>
+            <div class="metric-lbl">Cloud, CI/CD &amp; Automation Projects</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">3</div>
+            <div class="metric-lbl">Verified Technical Certificates</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">8.0 / 10</div>
+            <div class="metric-lbl">B.Tech CSE CGPA (2025)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Tech Marquee -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">AWS EC2</span>
+        <span class="marquee-item">Amazon S3</span>
+        <span class="marquee-item">IAM Least Privilege</span>
+        <span class="marquee-item">VPC Networking</span>
+        <span class="marquee-item">CloudWatch</span>
+        <span class="marquee-item">AWS Lambda</span>
+        <span class="marquee-item">API Gateway</span>
+        <span class="marquee-item">CodePipeline</span>
+        <span class="marquee-item">CodeDeploy</span>
+        <span class="marquee-item">Docker</span>
+        <span class="marquee-item">Jenkins CI/CD</span>
+        <span class="marquee-item">Terraform IaC</span>
+        <span class="marquee-item">Linux (Ubuntu)</span>
+        <span class="marquee-item">Amazon Lex V2</span>
+        <span class="marquee-item">Git &amp; Nginx</span>
+        <span class="marquee-item">Bash Scripting</span>
+        <!-- duplicate for seamless loop -->
+        <span class="marquee-item">AWS EC2</span>
+        <span class="marquee-item">Amazon S3</span>
+        <span class="marquee-item">IAM Least Privilege</span>
+        <span class="marquee-item">VPC Networking</span>
+        <span class="marquee-item">CloudWatch</span>
+        <span class="marquee-item">AWS Lambda</span>
+        <span class="marquee-item">API Gateway</span>
+        <span class="marquee-item">CodePipeline</span>
+        <span class="marquee-item">CodeDeploy</span>
+        <span class="marquee-item">Docker</span>
+        <span class="marquee-item">Jenkins CI/CD</span>
+        <span class="marquee-item">Terraform IaC</span>
+        <span class="marquee-item">Linux (Ubuntu)</span>
+        <span class="marquee-item">Amazon Lex V2</span>
+        <span class="marquee-item">Git &amp; Nginx</span>
+        <span class="marquee-item">Bash Scripting</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">01 · Profile</div>
+          <h2 class="section-title">Building reliable cloud systems from blueprint to deployment</h2>
+          <p class="section-sub">Combining hands-on AWS administration, container automation, and the clarity that comes from mentoring engineers every day.</p>
+        </div>
+        <div class="bento-grid">
+          <article class="card reveal">
+            <h3>Who I Am</h3>
+            <p>
+              I'm <strong>Charugundla Paavansai</strong>, a Computer Science graduate (B.Tech 2025, PSCMRCET College, Vijayawada) working at the intersection of <strong>AWS Cloud Infrastructure</strong> and <strong>DevOps Automation</strong>.
+            </p>
+            <p>
+              As an <strong>AWS Administrator Intern at VVT Solutions</strong>, I provisioned EC2 and VPC environments, containerized apps with Docker, built CI/CD pipelines with AWS CodePipeline, CodeBuild, and CodeDeploy, and set up CloudWatch dashboards and alarms. Today, as an <strong>AWS and DevOps Trainer at Teks Academy</strong>, I translate those production workflows into practical labs on Docker, Jenkins, and Linux automation while mentoring learners through capstone reviews and troubleshooting.
+            </p>
+            <div class="pillar-grid" style="margin-top:20px;">
+              <div class="pillar">
+                <strong>Cloud Infrastructure</strong>
+                <span>EC2, VPC, security groups, S3 policies, RDS, ECR &amp; IAM least privilege</span>
+              </div>
+              <div class="pillar">
+                <strong>CI/CD &amp; Containers</strong>
+                <span>Docker lifecycle, Jenkins pipelines, CodePipeline, CodeBuild &amp; CodeDeploy</span>
+              </div>
+              <div class="pillar">
+                <strong>Serverless &amp; Automation</strong>
+                <span>Lambda, API Gateway, SES, Bash scripting &amp; local-LLM DevOps tooling</span>
+              </div>
+              <div class="pillar">
+                <strong>Observability &amp; Ops</strong>
+                <span>CloudWatch dashboards, alarms, Linux administration &amp; incident debugging</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="bento-stack">
+            <article class="card reveal">
+              <h3>Quick Facts &amp; Readiness</h3>
+              <ul class="fact-list">
+                <li><span class="fact-k">base</span><span class="fact-v">Vijayawada, Andhra Pradesh</span></li>
+                <li><span class="fact-k">preferred_hubs</span><span class="fact-v">Hyderabad, Bengaluru, Pune, Chennai, Remote</span></li>
+                <li><span class="fact-k">notice_period</span><span class="fact-v">Immediate</span></li>
+                <li><span class="fact-k">earliest_start</span><span class="fact-v">Jan 2027</span></li>
+                <li><span class="fact-k">relocation</span><span class="fact-v">Open across India</span></li>
+                <li><span class="fact-k">work_mode</span><span class="fact-v">On-site, Hybrid &amp; Remote</span></li>
+                <li><span class="fact-k">shift_flexible</span><span class="fact-v">Yes (incl. rotational)</span></li>
+              </ul>
+            </article>
+            <article class="card reveal">
+              <h3>Target Roles</h3>
+              <div class="chip-row">
+                <span class="chip chip-core">AWS DevOps Engineer</span>
+                <span class="chip chip-core">Cloud Engineer</span>
+                <span class="chip chip-core">Cloud Support Engineer</span>
+                <span class="chip">Site Reliability (SRE)</span>
+                <span class="chip">Platform Engineer</span>
+                <span class="chip">Linux System Admin</span>
+                <span class="chip">Infrastructure Engineer</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">02 · Journey</div>
+          <h2 class="section-title">Experience</h2>
+          <p class="section-sub">Real infrastructure provisioning, CI/CD delivery, and hands-on DevOps instruction.</p>
+        </div>
+
+        <div class="exp-timeline">
+          <article class="card exp-item reveal">
+            <span class="exp-dot" aria-hidden="true"></span>
+            <div class="exp-top">
+              <div>
+                <h3>AWS and DevOps Trainer</h3>
+                <div class="exp-company">Teks Academy</div>
+              </div>
+              <span class="date-badge">Apr 2026 – Present</span>
+            </div>
+            <ul class="clean-list">
+              <li>Delivered hands-on training covering AWS core services, CI/CD pipelines, and real-world DevOps best practices.</li>
+              <li>Designed practical lab exercises on Docker, Jenkins, and Linux automation to reinforce end-to-end delivery workflows.</li>
+              <li>Mentored learners in interview preparation, cloud troubleshooting, and technical capstone project reviews.</li>
+            </ul>
+            <div class="chip-row">
+              <span class="chip chip-aws">AWS</span>
+              <span class="chip">Docker</span>
+              <span class="chip">Jenkins</span>
+              <span class="chip">Linux</span>
+              <span class="chip">Git</span>
+            </div>
+          </article>
+
+          <article class="card exp-item reveal">
+            <span class="exp-dot" aria-hidden="true"></span>
+            <div class="exp-top">
+              <div>
+                <h3>AWS Administrator Intern</h3>
+                <div class="exp-company">VVT Solutions</div>
+              </div>
+              <span class="date-badge">Dec 2025 – Mar 2026</span>
+            </div>
+            <ul class="clean-list">
+              <li>Provisioned and configured EC2 instances including VPC setup, security groups, and key pair management.</li>
+              <li>Assisted in building automated CI/CD pipelines with AWS CodePipeline and CodeBuild using <code>buildspec.yml</code> and <code>appspec.yml</code>.</li>
+              <li>Containerized applications with Docker, managing image versioning and lifecycle across dev and staging environments.</li>
+              <li>Supported automated deployments via AWS CodeDeploy and built Amazon CloudWatch dashboards and alarms.</li>
+            </ul>
+            <div class="chip-row">
+              <span class="chip chip-aws">AWS</span>
+              <span class="chip">Docker</span>
+              <span class="chip">Terraform</span>
+              <span class="chip">CodeDeploy</span>
+              <span class="chip">CloudWatch</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">03 · Architecture &amp; Builds</div>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-sub">Click any project card to inspect its engineering case study and architecture flow.</p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" type="button" data-filter="all">All (4)</button>
+          <button class="filter-btn" type="button" data-filter="serverless">AWS Serverless</button>
+          <button class="filter-btn" type="button" data-filter="devops">Containers &amp; CI/CD</button>
+          <button class="filter-btn" type="button" data-filter="ai">AI &amp; Chatbots</button>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="card project-card reveal" data-category="devops ai" data-project="dockerfile">
+            <div class="proj-visual">
+              <svg viewBox="0 0 420 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="8" y="24" width="90" height="44" rx="10" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
+                <text x="53" y="43" text-anchor="middle" class="svg-label" font-family="JetBrains Mono" font-size="10">Manifest</text>
+                <text x="53" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8.5">pkg / reqs</text>
+                <line x1="98" y1="46" x2="150" y2="46" stroke="#38bdf8" stroke-width="1.6" class="flow-line"/>
+                <rect x="150" y="18" width="120" height="56" rx="12" fill="rgba(245,158,11,0.14)" stroke="#f59e0b"/>
+                <text x="210" y="42" text-anchor="middle" class="svg-amber" font-family="JetBrains Mono" font-size="10">Ollama LLM</text>
+                <text x="210" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8.5">CodeLlama · Local</text>
+                <line x1="270" y1="46" x2="322" y2="46" stroke="#10b981" stroke-width="1.6" class="flow-line"/>
+                <rect x="322" y="24" width="90" height="44" rx="10" fill="rgba(16,185,129,0.14)" stroke="#10b981"/>
+                <text x="367" y="43" text-anchor="middle" class="svg-label" font-family="JetBrains Mono" font-size="10">Dockerfile</text>
+                <text x="367" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8.5">Validated</text>
+              </svg>
+            </div>
+            <div class="proj-body">
+              <div class="proj-meta"><span>DEVOPS · LOCAL AI</span><span>2026</span></div>
+              <h3>AI-Powered Dockerfile Generator using Local LLMs</h3>
+              <p>Python automation tool using Ollama and CodeLlama to contextually parse dependency files and generate validated, production-ready Dockerfiles across runtimes.</p>
+              <div class="chip-row">
+                <span class="chip">Python</span><span class="chip">Ollama</span><span class="chip">CodeLlama</span><span class="chip chip-core">Docker</span><span class="chip">REST API</span>
+              </div>
+              <div class="proj-foot"><span>Inspect Case Study</span><span>→</span></div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card project-card reveal" data-category="serverless" data-project="serverless">
+            <div class="proj-visual">
+              <svg viewBox="0 0 420 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="6" y="25" width="76" height="42" rx="9" fill="rgba(245,158,11,0.14)" stroke="#f59e0b"/>
+                <text x="44" y="44" text-anchor="middle" class="svg-amber" font-family="JetBrains Mono" font-size="10">S3</text>
+                <text x="44" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8">Static UI</text>
+                <line x1="82" y1="46" x2="112" y2="46" stroke="#38bdf8" stroke-width="1.6" class="flow-line"/>
+                <rect x="112" y="25" width="84" height="42" rx="9" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
+                <text x="154" y="44" text-anchor="middle" class="svg-label" font-family="JetBrains Mono" font-size="9.5">API GW</text>
+                <text x="154" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8">REST POST</text>
+                <line x1="196" y1="46" x2="226" y2="46" stroke="#38bdf8" stroke-width="1.6" class="flow-line"/>
+                <rect x="226" y="25" width="84" height="42" rx="9" fill="rgba(16,185,129,0.14)" stroke="#10b981"/>
+                <text x="268" y="44" text-anchor="middle" class="svg-label" font-family="JetBrains Mono" font-size="9.5">Lambda</text>
+                <text x="268" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8">Python + IAM</text>
+                <line x1="310" y1="46" x2="340" y2="46" stroke="#10b981" stroke-width="1.6" class="flow-line"/>
+                <rect x="340" y="25" width="74" height="42" rx="9" fill="rgba(245,158,11,0.14)" stroke="#f59e0b"/>
+                <text x="377" y="44" text-anchor="middle" class="svg-amber" font-family="JetBrains Mono" font-size="10">SES</text>
+                <text x="377" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8">Email Alert</text>
+              </svg>
+            </div>
+            <div class="proj-body">
+              <div class="proj-meta"><span>AWS SERVERLESS</span><span>2026</span></div>
+              <h3>Serverless Contact Form with Email Notifications</h3>
+              <p>Zero-server contact pipeline uniting S3 static hosting, API Gateway, Python Lambda, and SES under least-privilege IAM bucket and execution policies.</p>
+              <div class="chip-row">
+                <span class="chip chip-aws">AWS S3</span><span class="chip chip-aws">Lambda</span><span class="chip">API Gateway</span><span class="chip">SES</span><span class="chip">IAM</span>
+              </div>
+              <div class="proj-foot"><span>Inspect Case Study</span><span>→</span></div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="card project-card reveal" data-category="devops" data-project="cicd">
+            <div class="proj-visual">
+              <svg viewBox="0 0 420 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="8" y="25" width="84" height="42" rx="9" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
+                <text x="50" y="44" text-anchor="middle" class="svg-label" font-family="JetBrains Mono" font-size="10">Jenkins</text>
+                <text x="50" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8">Auto Build</text>
+                <line x1="92" y1="46" x2="124" y2="46" stroke="#38bdf8" stroke-width="1.6" class="flow-line"/>
+                <rect x="124" y="25" width="84" height="42" rx="9" fill="rgba(16,185,129,0.14)" stroke="#10b981"/>
+                <text x="166" y="44" text-anchor="middle" class="svg-label" font-family="JetBrains Mono" font-size="10">Docker</text>
+                <text x="166" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8">Containerize</text>
+                <line x1="208" y1="46" x2="240" y2="46" stroke="#10b981" stroke-width="1.6" class="flow-line"/>
+                <rect x="240" y="25" width="76" height="42" rx="9" fill="rgba(245,158,11,0.14)" stroke="#f59e0b"/>
+                <text x="278" y="44" text-anchor="middle" class="svg-amber" font-family="JetBrains Mono" font-size="10">AWS IAM</text>
+                <text x="278" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8">Least Priv</text>
+                <line x1="316" y1="46" x2="342" y2="46" stroke="#f59e0b" stroke-width="1.6" class="flow-line"/>
+                <rect x="342" y="25" width="72" height="42" rx="9" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
+                <text x="378" y="44" text-anchor="middle" class="svg-label" font-family="JetBrains Mono" font-size="8.5">CloudWatch</text>
+                <text x="378" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8">Alerting</text>
+              </svg>
+            </div>
+            <div class="proj-body">
+              <div class="proj-meta"><span>CI/CD &amp; CONTAINERS</span><span>2025</span></div>
+              <h3>CI/CD Pipeline Automation</h3>
+              <p>Containerized build and delivery pipeline using Docker and automated Jenkins jobs integrated with CloudWatch alerting and IAM least-privilege roles.</p>
+              <div class="chip-row">
+                <span class="chip chip-aws">AWS</span><span class="chip chip-core">Docker</span><span class="chip chip-core">Jenkins</span><span class="chip">CloudWatch</span><span class="chip">IAM</span>
+              </div>
+              <div class="proj-foot"><span>Inspect Case Study</span><span>→</span></div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="card project-card reveal" data-category="ai serverless" data-project="pizzabot">
+            <div class="proj-visual">
+              <svg viewBox="0 0 420 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="8" y="25" width="90" height="42" rx="9" fill="rgba(56,189,248,0.14)" stroke="#38bdf8"/>
+                <text x="53" y="44" text-anchor="middle" class="svg-label" font-family="JetBrains Mono" font-size="10">User Chat</text>
+                <text x="53" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8">Utterances</text>
+                <line x1="98" y1="46" x2="144" y2="46" stroke="#38bdf8" stroke-width="1.6" class="flow-line"/>
+                <rect x="144" y="18" width="132" height="56" rx="12" fill="rgba(245,158,11,0.14)" stroke="#f59e0b"/>
+                <text x="210" y="42" text-anchor="middle" class="svg-amber" font-family="JetBrains Mono" font-size="10">Amazon Lex V2</text>
+                <text x="210" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8">Intents &amp; Slots</text>
+                <line x1="276" y1="46" x2="322" y2="46" stroke="#10b981" stroke-width="1.6" class="flow-line"/>
+                <rect x="322" y="25" width="90" height="42" rx="9" fill="rgba(16,185,129,0.14)" stroke="#10b981"/>
+                <text x="367" y="44" text-anchor="middle" class="svg-label" font-family="JetBrains Mono" font-size="10">Bot Alias</text>
+                <text x="367" y="57" text-anchor="middle" class="svg-sub" font-family="JetBrains Mono" font-size="8">Order Confirm</text>
+              </svg>
+            </div>
+            <div class="proj-body">
+              <div class="proj-meta"><span>CONVERSATIONAL CLOUD AI</span><span>2026</span></div>
+              <h3>PizzaBot – Conversational Chatbot</h3>
+              <p>Amazon Lex V2 ordering assistant featuring custom intents (OrderPizza, Greeting, Help), structured slot capture, and deployed aliases for end-to-end order confirmation.</p>
+              <div class="chip-row">
+                <span class="chip chip-aws">Amazon Lex V2</span><span class="chip">Intents &amp; Slots</span><span class="chip">AWS</span>
+              </div>
+              <div class="proj-foot"><span>Inspect Case Study</span><span>→</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">04 · Technical Stack</div>
+          <h2 class="section-title">Skills &amp; Proficiency</h2>
+          <p class="section-sub">Transparent distinction between daily hands-on production skills and foundational exposure.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="card skill-card reveal">
+            <h3>AWS Core <span class="skill-level-tag lvl-core">1 yr</span></h3>
+            <p>Provisioning, networking, access control, storage, and observability.</p>
+            <div class="chip-row">
+              <span class="chip chip-aws">EC2</span><span class="chip chip-aws">S3</span><span class="chip chip-aws">IAM</span><span class="chip chip-aws">VPC</span><span class="chip chip-aws">CloudWatch</span><span class="chip chip-aws">RDS</span><span class="chip chip-aws">ECR</span>
+            </div>
+          </article>
+          <article class="card skill-card reveal">
+            <h3>Serverless &amp; AWS CI/CD <span class="skill-level-tag lvl-core">Hands-On</span></h3>
+            <p>Event-driven workflows, managed delivery pipelines, and cloud AI services.</p>
+            <div class="chip-row">
+              <span class="chip chip-core">Lambda</span><span class="chip chip-core">API Gateway</span><span class="chip">SES</span><span class="chip chip-core">CodePipeline</span><span class="chip">CodeBuild</span><span class="chip">CodeDeploy</span><span class="chip">Amazon Lex</span><span class="chip">AWS Bedrock</span>
+            </div>
+          </article>
+          <article class="card skill-card reveal">
+            <h3>DevOps &amp; Systems <span class="skill-level-tag lvl-core">1 yr</span></h3>
+            <p>Container lifecycle, automation, IaC, reverse proxies, and Linux ops.</p>
+            <div class="chip-row">
+              <span class="chip chip-core">Docker</span><span class="chip chip-core">Jenkins</span><span class="chip chip-core">Terraform</span><span class="chip chip-core">Linux (Ubuntu)</span><span class="chip chip-core">Git</span><span class="chip">Nginx</span><span class="chip">Bash</span>
+            </div>
+          </article>
+          <article class="card skill-card reveal">
+            <h3>DevOps Practices</h3>
+            <p>Operational discipline applied across lab and internship deployments.</p>
+            <div class="chip-row">
+              <span class="chip">CI/CD Pipelines</span><span class="chip">IaC</span><span class="chip">Containerization</span><span class="chip">Deployment Automation</span><span class="chip">Monitoring &amp; Alerting</span><span class="chip">IAM Least Privilege</span>
+            </div>
+          </article>
+          <article class="card skill-card reveal">
+            <h3>Orchestration &amp; Code <span class="skill-level-tag lvl-foundational">Foundational</span></h3>
+            <p>Academic training, scripting exposure, and active learning stack.</p>
+            <div class="chip-row">
+              <span class="chip">Kubernetes</span><span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span>
+            </div>
+          </article>
+          <article class="card skill-card reveal">
+            <h3>Training &amp; Soft Skills</h3>
+            <p>Strengths built through mentoring learners and collaborative delivery.</p>
+            <div class="chip-row">
+              <span class="chip">Technical Instruction</span><span class="chip">Troubleshooting</span><span class="chip">Clear Communication</span><span class="chip">Problem Solving</span><span class="chip">Team Collaboration</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDENTIALS & EDUCATION -->
+    <section id="credentials">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">05 · Credentials</div>
+          <h2 class="section-title">Certifications &amp; Education</h2>
+          <p class="section-sub">Verified course certificates and academic foundation.</p>
+        </div>
+
+        <div class="certs-grid">
+          <article class="card cert-card reveal">
+            <div>
+              <div class="cert-issuer">Coursera · 2024</div>
+              <h3>AWS Cloud Practitioner Essentials</h3>
+              <p>Coursework completed — actively preparing for the AWS exam. Covers EC2, S3, VPC, Lambda, security, and cost fundamentals.</p>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/PAAVANSAI/Certificates/blob/main/PAAVANSAI_COURSERA.pdf" target="_blank" rel="noopener">View Certificate ↗</a>
+          </article>
+          <article class="card cert-card reveal">
+            <div>
+              <div class="cert-issuer">Log2Base2 · 2023</div>
+              <h3>Data Structures in Python</h3>
+              <p>OOP foundations, arrays, linked lists, trees, graphs, and structured problem solving in Python.</p>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/PAAVANSAI/Certificates/blob/main/Log2Base2%20Data%20Structure%20in%20Python.pdf" target="_blank" rel="noopener">View Certificate ↗</a>
+          </article>
+          <article class="card cert-card reveal">
+            <div>
+              <div class="cert-issuer">Log2Base2 · 2023</div>
+              <h3>Algorithms in Python</h3>
+              <p>Searching, sorting, complexity reasoning, and algorithmic optimization training.</p>
+            </div>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/PAAVANSAI/Certificates/blob/main/Log2Base2%20Algorithms%20(Python).pdf" target="_blank" rel="noopener">View Certificate ↗</a>
+          </article>
+        </div>
+
+        <div class="edu-grid">
+          <article class="card reveal">
+            <div class="edu-year">2021 – 2025</div>
+            <h3>B.Tech in Computer Science &amp; Engineering</h3>
+            <p>PSCMRCET College, Vijayawada (JNTUK)</p>
+            <div class="edu-score">CGPA: 8.0 / 10</div>
+          </article>
+          <article class="card reveal">
+            <div class="edu-year">2020 – 2021</div>
+            <h3>Higher Secondary (Intermediate)</h3>
+            <p>Sri Bhavishya Jr College — Science &amp; Mathematics</p>
+            <div class="edu-score">Percentage: 81%</div>
+          </article>
+          <article class="card reveal">
+            <div class="edu-year">2018 – 2019</div>
+            <h3>Secondary Education (CBSE)</h3>
+            <p>Nalanda Vidya Niketan</p>
+            <div class="edu-score">Percentage: 81%</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">06 · Connect</div>
+          <h2 class="section-title">Let's build something reliable</h2>
+          <p class="section-sub">Open to AWS, DevOps, Cloud Support, SRE, and Infrastructure roles across India or Remote.</p>
+        </div>
+        <div class="contact-grid">
+          <article class="card reveal">
+            <h3>Direct Channels</h3>
+            <div class="contact-list">
+              <div class="contact-item">
+                <div>
+                  <small>Email</small>
+                  <a href="mailto:paavansai3002@gmail.com">paavansai3002@gmail.com</a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="paavansai3002@gmail.com">Copy</button>
+              </div>
+              <div class="contact-item">
+                <div>
+                  <small>Phone</small>
+                  <a href="tel:+919347741014">+91 9347741014</a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="+91 9347741014">Copy</button>
+              </div>
+              <div class="contact-item">
+                <div>
+                  <small>Location</small>
+                  <span>Vijayawada, Andhra Pradesh, India</span>
+                </div>
+              </div>
+            </div>
+            <div class="chip-row">
+              <a class="btn btn-primary btn-sm" href="Charugundla_Paavansai_Resume.pdf" download>Download Resume PDF</a>
+              <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/paavan-sai/" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/PAAVANSAI" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <h3>Send a Quick Message</h3>
+            <form class="form-grid" id="contact-form">
+              <div class="form-row">
+                <div>
+                  <label class="field-label" for="cf-name">Your Name</label>
+                  <input class="field" id="cf-name" type="text" placeholder="Hiring Manager / Recruiter" required />
+                </div>
+                <div>
+                  <label class="field-label" for="cf-email">Your Email</label>
+                  <input class="field" id="cf-email" type="email" placeholder="you@company.com" required />
+                </div>
+              </div>
+              <div>
+                <label class="field-label" for="cf-subject">Subject</label>
+                <input class="field" id="cf-subject" type="text" placeholder="AWS / DevOps Opportunity" />
+              </div>
+              <div>
+                <label class="field-label" for="cf-message">Message</label>
+                <textarea class="field" id="cf-message" rows="4" placeholder="Tell me about the role or team..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Compose Email →</button>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 Charugundla Paavansai · Built for speed, clarity &amp; zero clutter.</span>
+      <div class="footer-links">
+        <a href="#home">Top ↑</a>
+        <a href="https://www.linkedin.com/in/paavan-sai/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/PAAVANSAI" target="_blank" rel="noopener">GitHub</a>
+        <a href="Charugundla_Paavansai_Resume.pdf" download>Resume</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Case-Study Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-label="Project details">
+    <div class="modal-box">
+      <button class="icon-btn modal-close" id="modal-close" type="button" aria-label="Close modal">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="modal-body"></div>
+    </div>
   </div>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-content">
-      <h1 data-text="CHARUGUNDLA PAAVAN SAI">
-        <span>C</span><span>H</span><span>A</span><span>R</span><span>U</span><span>G</span><span>U</span><span>N</span><span>D</span><span>L</span><span>A</span>
-        <span class="space">&nbsp;</span>
-        <span>P</span><span>A</span><span>A</span><span>V</span><span>A</span><span>N</span>
-        <span class="space">&nbsp;</span>
-        <span>S</span><span>A</span><span>I</span>
-      </h1>
-      <p>Exploring the intersection of technology and innovation</p>
-      <a href="about.html" class="cta-button">Discover More</a>
-    </div>
-  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Scripts -->
-  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-  <script>
-    // Particle.js Configuration
-    particlesJS('particles-js', {
-      particles: {
-        number: { value: 80, density: { enable: true, value_area: 800 } },
-        color: { value: '#64ffda' },
-        shape: { type: 'circle' },
-        opacity: {
-          value: 0.5,
-          random: true,
-          animation: { enable: true, speed: 1, minimumValue: 0.1, sync: false }
-        },
-        size: {
-          value: 3,
-          random: true,
-          animation: { enable: true, speed: 2, minimumValue: 0.1, sync: false }
-        },
-        line_linked: {
-          enable: true,
-          distance: 150,
-          color: '#64ffda',
-          opacity: 0.2,
-          width: 1
-        },
-        move: {
-          enable: true,
-          speed: 1,
-          direction: 'none',
-          random: true,
-          straight: false,
-          outMode: 'out',
-          bounce: false,
-        }
-      },
-      interactivity: {
-        detectOn: 'canvas',
-        events: {
-          onHover: { enable: true, mode: 'grab' },
-          onClick: { enable: true, mode: 'push' },
-          resize: true
-        },
-        modes: {
-          grab: { distance: 140, line_linked: { opacity: 0.5 } },
-          push: { particles_nb: 4 }
-        }
-      },
-      retina_detect: true
-    });
-  </script>
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
